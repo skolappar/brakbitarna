@@ -211,7 +211,8 @@ function uppdateraRaknare() {
   const u = uppgift();
   const ord = niva().form === 'saker' ? 'tagna' : 'målade';
   $('#raknText').textContent = S.valda.length + ' ' + ord;
-  $('#brok').setAttribute('aria-label', 'Bråket ' + u.mal + ' genom ' + u.delar);
+  const b = D.brokTal(u, niva().form);
+  $('#brok').setAttribute('aria-label', 'Bråket ' + b.talj + ' genom ' + b.namn);
 }
 
 function startaBild(tyst) {
@@ -221,8 +222,9 @@ function startaBild(tyst) {
   S.klar = false;
   S.fel = 0;
   S.hintad = false;
-  $('#talj').textContent = u.mal;
-  $('#namn').textContent = u.delar;
+  const b = D.brokTal(u, n.form);
+  $('#talj').textContent = b.talj;
+  $('#namn').textContent = b.namn;
   $('#fragText').textContent = D.fraga(u, n.form);
   $('#svarText').textContent = '';
   $('#svarText').className = '';

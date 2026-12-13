@@ -50,6 +50,16 @@ D.nivaer.forEach((nv, ni) => {
 D.nivaer[0].uppgifter.forEach(u => ok([2, 4].includes(u.delar), 'nivå 1 ska bara dela i 2 eller 4'));
 D.nivaer[1].uppgifter.forEach(u => ok([3, 4, 6].includes(u.delar), 'nivå 2 delar i 3, 4 eller 6'));
 
+/* ---------- bråket i rutan: nivå 3 visar delen som tas (1/2, 1/4 …), aldrig antalet äpplen ---------- */
+D.nivaer.forEach((nv, ni) => {
+  nv.uppgifter.forEach((u, ui) => {
+    const f = FACIT[ni][ui], b = D.brokTal(u, nv.form);
+    const vantat = nv.form === 'saker' ? [1, u.antal / f[1]] : [f[1], f[0]];
+    ok(b.talj === vantat[0] && b.namn === vantat[1],
+      'nivå ' + (ni + 1) + ' uppgift ' + (ui + 1) + ': rutan visar ' + b.talj + '/' + b.namn + ', facit ' + vantat.join('/'));
+  });
+});
+
 /* ---------- bråkens namn i ord ---------- */
 Object.entries(BROKORD).forEach(([b, ord]) => {
   const [m, n] = b.split('/').map(Number);

@@ -36,6 +36,12 @@
     return brokOrd(u.mal, u.delar);
   }
 
+  /* bråket som visas i rutan: på nivå 3 är det delen man tar (1/2, 1/4 …), inte antalet
+     äpplen – u.mal är där hur många äpplen som ska tas, inte bråkets täljare */
+  function brokTal(u, form) {
+    return form === 'saker' ? { talj: 1, namn: u.delar } : { talj: u.mal, namn: u.delar };
+  }
+
   /* form: 'kaka' (rektangel), 'pizza' (cirkel) eller 'saker' (rad av äpplen) */
   var nivaer = [
     {
@@ -102,6 +108,6 @@
 
   G.BB = {
     nivaer: nivaer, FRASER: FRASER, talord: talord, rakn: rakn, brokOrd: brokOrd, delOrd: delOrd,
-    fraga: fraga, bra: bra, hint: hint, ANTAL: 15
+    brokTal: brokTal, fraga: fraga, bra: bra, hint: hint, ANTAL: 15
   };
 })();
